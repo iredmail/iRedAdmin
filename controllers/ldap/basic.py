@@ -37,6 +37,11 @@ class Login:
                 raise web.seeother('/dashboard')
 
     def POST(self):
+        # Check the same IP allowlist as Login.GET before authenticating.
+        if not iredutils.is_allowed_admin_login_ip(client_ip=web.ctx.ip):
+            return web.render('error_without_login.html',
+                              error='NOT_ALLOWED_IP')
+
         # Get username, password.
         form = web.input(_unicode=False)
 

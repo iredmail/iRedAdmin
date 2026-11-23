@@ -116,6 +116,11 @@ def auth(conn,
             except:
                 pass
 
+    if session['is_global_admin']:
+        if not iredutils.is_allowed_global_admin_login_ip(client_ip=web.ctx.ip):
+            session.kill()
+            raise web.seeother('/login?msg=NOT_ALLOWED_IP')
+
     session['logged'] = True
     web.config.session_parameters['cookie_name'] = 'iRedAdmin'
     web.config.session_parameters['ignore_change_ip'] = settings.SESSION_IGNORE_CHANGE_IP

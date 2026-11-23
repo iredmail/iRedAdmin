@@ -1,4 +1,4 @@
-name: ruff + flake8
+name: ruff + flake8 + unit tests
 
 on: [push]
 #on:
@@ -24,3 +24,6 @@ jobs:
           exclude: "web"
           #path: "src"
           #plugins: "flake8-bugbear==22.1.11 flake8-black"
+
+    - name: Run unit tests
+      run: python3 -m unittest discover -s tests -p 'test_*.py' -v
