@@ -3,6 +3,8 @@
 - Fixed: Bypass ADMIN_LOGIN_IP_LIST by posting login credentials.
 - Fixed: SQL backend didn't check GLOBAL_ADMIN_IP_LIST.
   Thanks to kta1kri for the report.
+- Fixed: Pagination links on user list page didn't preserve `starts_with` filter.
+  Thanks to aastolbov for the report.
 
 # 2.8.1
 
