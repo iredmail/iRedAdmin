@@ -3,6 +3,10 @@
 - Fixed: Bypass ADMIN_LOGIN_IP_LIST by posting login credentials.
 - Fixed: SQL backend didn't check GLOBAL_ADMIN_IP_LIST.
   Thanks to kta1kri for the report.
+- Fixed: Sorting user list or switching to disabled accounts dropped
+  `starts_with` filter.
+- Fixed: Accessing `/admins/<domain>` caused internal server error on LDAP
+  backend.
 
 # 2.8.1
 

@@ -52,8 +52,4 @@ urls = [
     '/profile/user/(general)/(%s$)' % e, 'controllers.ldap.user.Profile',
     '/profile/user/(password)/(%s$)' % e, 'controllers.ldap.user.Profile',
     '/profile/user/(advanced)/(%s$)' % e, 'controllers.ldap.user.Profile',
-
-    # Internal domain admins
-    '/admins/(%s$)' % d, 'controllers.ldap.user.Admin',
-    r'/admins/(%s)/page/(\d+)' % d, 'controllers.ldap.user.Admin',
 ]
