@@ -206,6 +206,16 @@
                         {% endif %}
                     {% endif %}
 
+                    {% if url_suffix != "" %}
+                        {% if first_char %}
+                            {% set url_suffix = url_suffix + "&starts_with=" + first_char %}
+                        {% endif %}
+                    {% else %}
+                        {% if first_char %}
+                            {% set url_suffix = url_suffix + "?starts_with=" + first_char %}
+                        {% endif %}
+                    {% endif %}
+
                     {{ show_pages(baseurl=baseurl,
                                   total=total,
                                   cur_page=cur_page,
