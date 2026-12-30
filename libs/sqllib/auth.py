@@ -21,6 +21,7 @@ def auth(conn,
     username = str(username).lower()
     password = str(password)
     domain = username.split('@', 1)[-1]
+    admin_is_mail_user = False
 
     # Query account from SQL database.
     if account_type == 'admin':
@@ -41,7 +42,7 @@ def auth(conn,
                 limit=1,
             )
             if result:
-                session['admin_is_mail_user'] = True
+                admin_is_mail_user = True
     elif account_type == 'user':
         result = conn.select('mailbox',
                              vars={'username': username},
@@ -66,6 +67,12 @@ def auth(conn,
         return (False, 'INVALID_CREDENTIALS')
 
     if not verify_password:
+        session['is_global_admin'] = False
+        if admin_is_mail_user:
+            session['admin_is_mail_user'] = True
+        else:
+            session.pop('admin_is_mail_user', None)
+
         session['username'] = username
 
         # Set preferred language.
@@ -96,7 +103,7 @@ def auth(conn,
         session['timezone'] = timezone
 
         # Set session['is_global_admin']
-        if session.get('admin_is_mail_user'):
+        if admin_is_mail_user:
             if record.get('isglobaladmin', 0) == 1:
                 session['is_global_admin'] = True
             else:
