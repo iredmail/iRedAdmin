@@ -386,7 +386,9 @@ def generate_password_with_doveadmpw(scheme: str, plain_password: str) -> str:
         pw = pp.communicate()[0].decode()
 
         if scheme in settings.HASHES_WITHOUT_PREFIXED_PASSWORD_SCHEME:
-            pw = pw.lstrip("{" + scheme + "}")
+            prefix = "{" + scheme + "}"
+            if pw.startswith(prefix):
+                pw = pw[len(prefix):]
 
         # remove '\n'
         pw = pw.strip()
