@@ -1,5 +1,6 @@
-# 2.8.2
+# 2.9
 
+- Update static file handling.
 - Fixed: Bypass ADMIN_LOGIN_IP_LIST by posting login credentials.
 - Fixed: SQL backend didn't check GLOBAL_ADMIN_IP_LIST.
   Thanks to kta1kri for the report.
