@@ -2,7 +2,7 @@
 web.py>=0.61
 
 # HTML template engine.
-Jinja2>=2.2.0
+Jinja2>=2.7
 
 # LDAP driver.
 python-ldap>=3.3.1

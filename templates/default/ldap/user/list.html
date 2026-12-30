@@ -65,15 +65,20 @@
             <div id="user_list">
                 <form name="form_users" id="account_list" method="post" action="{{ctx.homepath}}/users/{{cur_domain}}/page/{{cur_page}}">
                     {{ input_csrf_token() }}
+                    {% set list_baseurl = ctx.homepath + '/users/' + cur_domain %}
+                    {% if disabled_only %}
+                        {% set list_baseurl = list_baseurl + '/disabled' %}
+                    {% endif %}
+
                     <table class="style1">
                         <thead>
                             <tr>
                                 <th class="checkbox"><input type="checkbox" class="checkbox select-all" /></th>
-                                <th data-sort="string-ins"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=name&order_by={% if order_name == 'name' and not order_by_desc %}desc{% else %}asc{% endif %}">{{ _('Display Name') }}</a></th>
+                                <th data-sort="string-ins"><a href="{{ list_baseurl }}?order_name=name&order_by={% if order_name == 'name' and not order_by_desc %}desc{% else %}asc{% endif %}{% if first_char %}&starts_with={{ first_char | urlencode }}{% endif %}">{{ _('Display Name') }}</a></th>
                                 <th data-sort="string-ins">{{ _('Mail Address') }}</th>
                                 <th data-sort="string-ins">{{ _('User/Employee ID') }}</th>
                                 <th data-sort="string-ins">{{ _('Job Title') }}</th>
-                                <th data-sort="int"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=quota&order_by={% if order_name == 'quota' and order_by_desc %}asc{% else %}desc{% endif %}">{{ _('Quota') }}</a></th>
+                                <th data-sort="int"><a href="{{ list_baseurl }}?order_name=quota&order_by={% if order_name == 'quota' and order_by_desc %}asc{% else %}desc{% endif %}{% if first_char %}&starts_with={{ first_char | urlencode }}{% endif %}">{{ _('Quota') }}</a></th>
                             </tr>
                         </thead>
 

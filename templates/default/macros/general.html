@@ -401,7 +401,11 @@
         {% endfor %}
 
         {% if account_type in ['domain', 'user'] %}
-            | <a href="{{ baseurl }}/disabled"
+            {% set disabled_url = baseurl + '/disabled' %}
+            {% if first_char %}
+                {% set disabled_url = disabled_url + separator + (first_char | urlencode) %}
+            {% endif %}
+            | <a href="{{ disabled_url }}"
                 {% if account_type in ['domain'] %}
                     title="{{ _('Disabled domains') }}"
                 {% else %}
