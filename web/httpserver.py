@@ -257,6 +257,7 @@ class StaticMiddleware:
             return self.app(environ, start_response)
 
     def normpath(self, path):
+        path = path.split("#", 1)[0].split("?", 1)[0]
         path2 = posixpath.normpath(unquote(path))
         if path.endswith("/"):
             path2 += "/"
