@@ -1,3 +1,7 @@
+# 3.0
+
+- Add uwsgi and systemd files required by RHEL-family OS 10.
+
 # 2.9
 
 - Update static file handling.
