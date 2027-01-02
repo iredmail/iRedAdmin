@@ -318,13 +318,18 @@ def verify_sha512_password(challenge_password: Union[str, bytes],
 def verify_sha512_crypt_password(challenge_password: Union[str, bytes],
                                  plain_password: str) -> bool:
     """Verify SHA512 password with prefix '{SHA512-CRYPT}'."""
-    if not challenge_password.startswith("{SHA512-CRYPT}") \
-       or not challenge_password.startswith("{sha512-crypt}"):
+    if isinstance(challenge_password, bytes):
+        challenge_password = challenge_password.decode()
+
+    if not challenge_password.lower().startswith("{sha512-crypt}"):
         return False
 
     challenge_password = challenge_password[14:]
 
-    return sha512_crypt.verify(plain_password, challenge_password)
+    try:
+        return sha512_crypt.verify(plain_password, challenge_password)
+    except ValueError:
+        return False
 
 
 def generate_ssha512_password(p: Union[str, bytes]) -> str:

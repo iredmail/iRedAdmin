@@ -25,5 +25,8 @@ jobs:
           #path: "src"
           #plugins: "flake8-bugbear==22.1.11 flake8-black"
 
+    - name: Install test dependencies
+      run: python3 -m pip install passlib
+
     - name: Run unit tests
       run: python3 -m unittest discover -s tests -p 'test_*.py' -v

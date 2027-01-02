@@ -1,6 +1,8 @@
 # 3.0
 
 - Add uwsgi and systemd files required by RHEL-family OS 10.
+- Fixed: SHA512-CRYPT password verification always returned False.
+  Thanks to Mictronics@GitHub for the report.
 
 # 2.9
 
