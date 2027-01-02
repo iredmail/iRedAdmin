@@ -1,3 +1,3 @@
 __author__ = "Zhang Huangbin"
 __author_mail__ = "zhb@iredmail.org"
-__version__ = "3.0"
+__version__ = "3.1"
