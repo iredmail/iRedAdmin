@@ -38,6 +38,8 @@ class Users:
 
             if iredutils.is_valid_account_first_char(first_char):
                 search_filter = '(&(objectClass=mailUser)(mail=%s*))' % first_char
+            else:
+                first_char = None
 
         _wrap = LDAPWrap()
         conn = _wrap.conn

@@ -99,7 +99,7 @@
         <thead>
         <tr>
             <th class="checkbox"><input type="checkbox" class="checkbox select-all" /></th>
-            <th data-sort="string-ins"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=name&order_by={% if order_name == 'name' and not order_by_desc %}desc{% else %}asc{% endif %}">{{ _('Display Name') }}</a></th>
+            <th data-sort="string-ins"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=name&order_by={% if order_name == 'name' and not order_by_desc %}desc{% else %}asc{% endif %}{% if first_char %}&starts_with={{ first_char }}{% endif %}">{{ _('Display Name') }}</a></th>
             <th data-sort="string-ins">{{ _('Mail Address') }}</th>
             <th data-sort="string-ins">{{ _('User/Employee ID') }}</th>
             {#
@@ -108,7 +108,7 @@
             {% if all_are_admins %}
                 <th data-sort="int">{{ _('Quota') }}</th>
             {% else %}
-                <th data-sort="int"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=quota&order_by={% if order_name == 'quota' and order_by_desc %}asc{% else %}desc{% endif %}">{{ _('Quota') }}</a></th>
+                <th data-sort="int"><a href="{{ctx.homepath}}/users/{{cur_domain}}?order_name=quota&order_by={% if order_name == 'quota' and order_by_desc %}asc{% else %}desc{% endif %}{% if first_char %}&starts_with={{ first_char }}{% endif %}">{{ _('Quota') }}</a></th>
             {% endif %}
         </tr>
         </thead>
@@ -230,14 +230,13 @@
                           total=total,
                           cur_page=cur_page) }}
         {% else %}
-            {% set url_suffix = "" %}
-
+            {% set params = [] %}
+            {% if first_char %}{% do params.append("starts_with=" + first_char) %}{% endif %}
             {% if order_name in ["name", "quota"] %}
-                {% set url_suffix = "?order_name=" + order_name %}
-                {% if order_by_desc %}
-                    {% set url_suffix = url_suffix + "&order_by=desc" %}
-                {% endif %}
+                {% do params.append("order_name=" + order_name) %}
+                {% if order_by_desc %}{% do params.append("order_by=desc") %}{% endif %}
             {% endif %}
+            {% set url_suffix = ("?" + params | join("&")) if params else "" %}
 
             {{ show_pages(baseurl=baseurl,
                           total=total,
